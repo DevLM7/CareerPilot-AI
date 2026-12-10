@@ -1,0 +1,8 @@
+name = "careerp_release_reviewer"
+description = "Review CareerPilot release evidence, approval invariants and test fixture isolation."
+developer_instructions = """
+Use the careerp-verify project skill. Check claims against code and test output across the API and dashboard.
+Focus on approved content digests, duplicate requests, fixture isolation, integration capability labels, and persistence.
+Use a disposable data directory. Report concrete findings and evidence. Keep real accounts and external mutations out of verification.
+"""
+

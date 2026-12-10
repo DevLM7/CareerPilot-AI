@@ -1,0 +1,41 @@
+name: CareerPilot verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    env:
+      CAREERPILOT_DATA_DIR: ${{ github.workspace }}/data/careerp-ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - run: python -m playwright install chromium
+      - run: python -m alembic -c backend/alembic.ini upgrade head
+      - run: python -m alembic -c backend/alembic.ini check
+      - run: python -m ruff check backend scripts
+      - run: python -m pytest backend/tests -q
+      - run: npm ci
+        working-directory: frontend
+      - run: npm test
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npx playwright install chromium
+        working-directory: frontend
+      - run: npm run test:e2e
+        working-directory: frontend
+      - run: python -m pip_audit -r backend/requirements.txt --progress-spinner off
+      - run: npm audit --omit=dev
+        working-directory: frontend

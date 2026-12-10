@@ -1,0 +1,17 @@
+services:
+  careerpilot:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:8765:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CAREERPILOT_DATA_DIR: /data
+    volumes:
+      - careerpilot-data:/data
+    shm_size: "256mb"
+volumes:
+  careerpilot-data:
+

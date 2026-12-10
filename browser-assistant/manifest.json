@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "CareerPilot approved form filler",
+  "version": "1.0.0",
+  "description": "Fill supported internship forms from your approved local application.",
+  "permissions": ["scripting", "storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": [
+      "https://jobs.lever.co/*/*/apply",
+      "https://jobs.eu.lever.co/*/*/apply",
+      "https://infergent.com/careers/ai-fullstack-engineering-intern",
+      "https://careers.codfleet.com/careers/ai-ml-intern-product-ai-r-d-intern-codfleet-in-a8a5"
+    ],
+    "js": ["fill.js"]
+  }]
+}
