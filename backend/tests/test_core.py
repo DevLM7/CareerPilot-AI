@@ -40,6 +40,7 @@ def assert_ok(response):
 
 def setup_candidate(client):
     candidate = {"name": "Test Candidate", "email": "candidate@example.test", "location": "Pune", "skills": ["Python", "SQL"],
+                 "locations": ["Pune"],
                  "projects": ["Python data pipeline"], "summary": "I built a Python data pipeline.", "verified": True,
                  "education": [{"degree": "BTech", "graduation_year": 2027}]}
     assert_ok(client.put("/api/profile", json=candidate))
